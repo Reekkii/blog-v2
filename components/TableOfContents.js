@@ -1,10 +1,14 @@
 import PropTypes from 'prop-types'
 import { getPageTableOfContents } from 'notion-utils'
 import cn from 'classnames'
+import getRecordValue from '@/lib/notion/getRecordValue'
 
 export default function TableOfContents ({ blockMap, className, style }) {
   const collectionId = Object.keys(blockMap.collection)[0]
-  const page = Object.values(blockMap.block).find(block => block.value.parent_id === collectionId).value
+  const page = Object.values(blockMap.block)
+    .map(getRecordValue)
+    .find(block => block?.parent_id === collectionId)
+  if (!page) return null
   const nodes = getPageTableOfContents(page, blockMap)
 
   if (!nodes.length) return null
