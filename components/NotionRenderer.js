@@ -4,6 +4,7 @@ import { NotionRenderer as Renderer } from 'react-notion-x'
 import { getTextContent } from 'notion-utils'
 import { FONTS_SANS, FONTS_SERIF } from '@/consts'
 import { useConfig } from '@/lib/config'
+import getRecordValue from '@/lib/notion/getRecordValue'
 import Toggle from '@/components/notion-blocks/Toggle'
 
 // Lazy-load some heavy components & override the renderers of some block types
@@ -115,7 +116,8 @@ export default function NotionRenderer (props) {
 
   // Mark block types to be custom rendered by appending a suffix
   if (props.recordMap) {
-    for (const { value: block } of Object.values(props.recordMap.block)) {
+    for (const record of Object.values(props.recordMap.block)) {
+      const block = getRecordValue(record)
       switch (block?.type) {
         case 'toggle':
           block.type += '_nobelium'
